@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Сардор & Фериде — Премиум Пригласительное</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Mutloq markazlashtirish sozlamalari */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fcf9f2; 
+            color: #333333;
+            font-family: 'Montserrat', sans-serif;
+            
+            /* Ekran markaziga majburlash (Flexbox va Grid birga) */
+            display: flex;
+            justify-content: center; 
+            align-items: center;    
+            
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4), transparent 80%),
+                        linear-gradient(rgba(252, 249, 242, 0.85), rgba(252, 249, 242, 0.92)),
+                        url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1920') no-repeat center center/cover;
+            background-attachment: fixed;
+            z-index: -1;
+            filter: contrast(95%) brightness(102%);
+        }
+
+        /* Karta konteyneri - ekranning markazida turishini kafolatlaydi */
+        .card-wrapper {
+            width: 100%;
+            max-width: 540px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto; /* Avtomatik chekka masofalar o'rtaga tekislaydi */
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 30px;
+            padding: 50px 35px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.12), 
+                        0 5px 15px rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 1s ease-out;
+            width: 100%;
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .floral-icon {
+            font-size: 1.8rem;
+            color: #c5a059;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .badge {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 5px;
+            color: #b38f43;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .names-block {
+            margin-bottom: 30px;
+        }
+
+        .name {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: #2c2a27;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .ampersand {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 4.5rem;
+            color: #c5a059;
+            display: block;
+            margin: -10px 0;
+        }
+
+        .message {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #555555;
+            font-weight: 400;
+            margin-bottom: 35px;
+            padding: 0 10px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .detail-box {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            padding: 20px 10px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .detail-box:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.08);
+        }
+
+        .detail-box h3 {
+            font-family: 'Cinzel', serif;
+            color: #b38f43;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .detail-box p {
+            font-size: 0.9rem;
+            color: #444444;
+            font-weight: 500;
+        }
+
+        .countdown-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: #777777;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .timer-flex {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .timer-node {
+            background: #ffffff;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 14px;
+            width: 70px;
+            padding: 12px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.02);
+        }
+
+        .timer-num {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c2a27;
+        }
+
+        .timer-label {
+            font-size: 0.65rem;
+            color: #b38f43;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 3px;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .gold-btn {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 32px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-fill {
+            background: linear-gradient(135deg, #c5a059, #b38f43);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 10px 20px rgba(179, 143, 67, 0.25);
+        }
+
+        .btn-fill:hover {
+            background: linear-gradient(135deg, #b38f43, #a07e36);
+            box-shadow: 0 12px 25px rgba(179, 143, 67, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #b38f43;
+            border: 1px solid rgba(179, 143, 67, 0.5);
+        }
+
+        .btn-outline:hover {
+            background: rgba(179, 143, 67, 0.05);
+            border-color: #b38f43;
+            transform: translateY(-1px);
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .main-card { padding: 40px 20px; }
+            .name { font-size: 2.3rem; }
+            .ampersand { font-size: 3.5rem; }
+            .details-grid { grid-template-columns: 1fr; gap: 12px; }
+            .timer-node { width: 62px; padding: 10px 0; }
+            .timer-num { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-wrapper">
+        <div class="main-card">
+            <div class="floral-icon">❧ ⚜ ☙</div>
+            
+            <span class="badge">Приглашение</span>
+            
+            <div class="names-block">
+                <h1 class="name">Сардор</h1>
+                <span class="ampersand">&</span>
+                <h1 class="name">Фериде</h1>
+            </div>
+
+            <p class="message">
+                В самый прекрасный и волнительный момент нашей жизни, когда закладывается фундамент нашей будущей семьи, мы от всего сердца приглашаем вас разделить этот счастливый день вместе с нами.
+            </p>
+
+            <div class="details-grid">
+                <div class="detail-box">
+                    <h3>Дата & Время</h3>
+                    <p>22 Августа, 2026</p>
+                    <p style="margin-top: 4px; color: #777777; font-size: 0.85rem;">В 18:00 часов</p>
+                </div>
+                <div class="detail-box">
+                    <h3>Место</h3>
+                    <p>Торжественный зал «Billur»</p>
+                    <p style="margin-top: 4px; color: #777777; font-size: 0.85rem;">Город Ташкент</p>
+                </div>
+            </div>
+
+            <h2 class="countdown-title">До торжества осталось</h2>
+            <div class="timer-flex">
+                <div class="timer-node">
+                    <div class="timer-num" id="days">00</div>
+                    <div class="timer-label">Дней</div>
+                </div>
+                <div class="timer-node">
+                    <div class="timer-num" id="hours">00</div>
+                    <div class="timer-label">Часов</div>
+                </div>
+                <div class="timer-node">
+                    <div class="timer-num" id="minutes">00</div>
+                    <div class="timer-label">Мин</div>
+                </div>
+                <div class="timer-node">
+                    <div class="timer-num" id="seconds">00</div>
+                    <div class="timer-label">Сек</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="gold-btn btn-fill" onclick="rsvpAction()">Подтвердить присутствие</button>
+                <a href="https://maps.google.com" target="_blank" class="gold-btn btn-outline">Посмотреть на карте</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const targetDate = new Date("August 22, 2026 18:00:00").getTime();
+
+        const countdownInterval = setInterval(() => {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+
+            if (difference < 0) {
+                clearInterval(countdownInterval);
+                document.querySelector(".timer-flex").innerHTML = "<p style='color: #b38f43; font-family: Cinzel; font-size: 1.2rem;'>Торжество началось!</p>";
+            }
+        }, 1000);
+
+        function rsvpAction() {
+            alert("Спасибо! Ваше присутствие успешно подтверждено. С нетерпением ждем вас! ✨");
+        }
+    </script>
+</body>
+</html>
